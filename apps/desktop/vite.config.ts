@@ -6,6 +6,7 @@ import path from 'path';
 const desktopRoot = __dirname;
 const rendererRoot = path.resolve(desktopRoot, 'renderer');
 const enableElectron = process.env.VITE_ELECTRON !== 'false';
+const devPort = Number(process.env.DEV_PORT ?? 5173);
 
 export default defineConfig({
   plugins: [
@@ -49,7 +50,7 @@ export default defineConfig({
     emptyOutDir: true,
   },
   server: {
-    port: 5173,
+    port: devPort,
     strictPort: true,
     proxy: {
       '/api': {
